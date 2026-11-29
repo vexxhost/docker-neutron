@@ -6,7 +6,7 @@ WORKDIR /src
 COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:7c7fe2b67c9311dac8114399bef6a97b748ad4809ddccf3f249a9c635e0b381a AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:281120142a9aa6f56b8d40b082fbcaeabfb8b59613b0b2bc70622ae652a4514c AS build
 ARG NEUTRON_VERSION=27.0.3+a8e.19.7
 RUN \
   --mount=type=bind,from=neutron-dynamic-routing,source=/,target=/src/neutron-dynamic-routing,readwrite \
