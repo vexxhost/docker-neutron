@@ -7,8 +7,8 @@ COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
 FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:a12c2d51061e403d058df3cf2d5ce48e757740f7dfd590de7eeefdfdb3439ecf AS build
-ARG NEUTRON_VERSION=27.0.3+a8e.19.7
 RUN \
+  --mount=type=bind,from=neutron,source=/,target=/src/neutron,readwrite \
   --mount=type=bind,from=neutron-dynamic-routing,source=/,target=/src/neutron-dynamic-routing,readwrite \
   --mount=type=bind,from=neutron-fwaas,source=/,target=/src/neutron-fwaas,readwrite \
   --mount=type=bind,from=neutron-vpnaas,source=/,target=/src/neutron-vpnaas,readwrite \
@@ -19,7 +19,7 @@ RUN \
   --mount=type=bind,from=tap-as-a-service,source=/,target=/src/tap-as-a-service,readwrite <<EOF bash -xe
 uv pip install \
     --constraint /upper-constraints.txt \
-        "neutron==${NEUTRON_VERSION}" \
+        /src/neutron \
         /src/neutron-dynamic-routing \
         /src/neutron-fwaas \
         /src/neutron-vpnaas \
