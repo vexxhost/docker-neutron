@@ -6,7 +6,7 @@ WORKDIR /src
 COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:zed@sha256:f8c0eadf34aaedbfec2df16010993fab04cef0fa1b05f1f72dc5979162424eba AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:zed@sha256:6874646ff559e1de4680a861fc78accb1a9ad72cf4a69c3eedaf6878e37cde6e AS build
 ARG NEUTRON_VERSION=21.2.1+a8e.26.5
 RUN \
   --mount=type=bind,from=neutron-vpnaas,source=/,target=/src/neutron-vpnaas,readwrite \
