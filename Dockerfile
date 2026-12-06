@@ -6,7 +6,7 @@ WORKDIR /src
 COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:a12c2d51061e403d058df3cf2d5ce48e757740f7dfd590de7eeefdfdb3439ecf AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2025.2@sha256:1f9eba33f38618c9d1e1658a1a478f58ad0adda68d78e1bfc7cdc2924ac0f42b AS build
 RUN \
   --mount=type=bind,from=neutron,source=/,target=/src/neutron,readwrite \
   --mount=type=bind,from=neutron-dynamic-routing,source=/,target=/src/neutron-dynamic-routing,readwrite \
@@ -31,7 +31,7 @@ uv pip install \
         pymemcache
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2025.2@sha256:543c6fa8d58f7adbb599c03f7f55dfb780c56ac665bd079487fef000a1a9af15
+FROM ghcr.io/vexxhost/python-base:2025.2@sha256:b86db5ce15a160d94e7f7687fd15ba11bea19ec8b4721c0dc13a0926fc00d251
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
