@@ -1,0 +1,31 @@
+From: Mohammed Naser <mnaser@vexxhost.com>
+Subject: [PATCH] UPSTREAM: <carry>: ovn-metadata: ignore IPv6 link-local addresses on Yoga
+
+Yoga only serves OVN metadata over IPv4. Newer Neutron versions avoid
+configuring IPv6 metadata for IPv4-only networks; do the same for
+stale-address cleanup so the agent does not try to delete the
+kernel-created IPv6 link-local address from a newly-created veth.
+
+Signed-off-by: Mohammed Naser <mnaser@vexxhost.com>
+---
+ neutron/agent/ovn/metadata/agent.py | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/neutron/agent/ovn/metadata/agent.py b/neutron/agent/ovn/metadata/agent.py
+index 127e4acb87..70a4ef033b 100644
+--- a/neutron/agent/ovn/metadata/agent.py
++++ b/neutron/agent/ovn/metadata/agent.py
+@@ -485,4 +485,13 @@ class MetadataAgent(object):
+     def _process_cidrs(self, current_namespace_cidrs,
+             datapath_ports_ips, metadata_port_subnet_cidrs):
++        # Yoga only serves OVN metadata over IPv4.  Newer Neutron versions
++        # avoid configuring IPv6 metadata for IPv4-only networks; do the same
++        # for stale-address cleanup so the agent does not try to delete the
++        # kernel-created IPv6 link-local address from a newly-created veth.
++        current_namespace_cidrs = {
++            cidr for cidr in current_namespace_cidrs
++            if utils.get_ip_version(cidr) == n_const.IP_VERSION_4
++        }
++
+         active_subnets_cidrs = self._active_subnets_cidrs(
+             datapath_ports_ips, metadata_port_subnet_cidrs)
