@@ -1,0 +1,32 @@
+name: build
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - stable/**
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+      pull-requests: write
+    steps:
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
+        with:
+          repository: openstack/neutron
+          ref: b90c8207d059597e02c9128651d439811f617c8c # unmaintained/yoga
+
+      - uses: vexxhost/docker-atmosphere/.github/actions/build-image@476594ce80570ebdcfc741e272d94543ff8422fa # main
+        with:
+          image-name: neutron
+          build-contexts: |
+            neutron=openstack/neutron
+          # NOTE: openstack-venv-builder:yoga is only published for amd64.
+          platforms: linux/amd64
+          push: ${{ github.event_name != 'pull_request' }}
