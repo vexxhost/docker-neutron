@@ -17,58 +17,58 @@ jobs:
       packages: write
       pull-requests: write
     steps:
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/neutron
           ref: 5da2e33f6f9f87b3ab01e86303e07692d9c6508c # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/neutron-dynamic-routing
           ref: 229ef20405f7767ebcb7a4e865ee11f874026306 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/neutron-fwaas
           ref: f38271d7852400da0a1dcb61b30725d465bbe743 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/neutron-vpnaas
           ref: d1532ba00ca3d863cb527abd09924eb0a5297ac8 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/networking-baremetal
           ref: c1c1308e2ed8dfb835570d2eca8a0afae3533179 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/networking-generic-switch
           ref: c96c0ef3321032fed521369f3ab0d6c1279a5a15 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: vexxhost/neutron-policy-checks
           ref: 3d38fb65230131242c38e11dd2b2996306870008 # main
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: vexxhost/neutron-ovn-network-logging-parser
           ref: 392a445022a87fb460f113bd5e3315760da105e7 # main
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/tap-as-a-service
           ref: 7b413b43f2cedb0a43056c4d6f89d413448050b2 # stable/2025.2
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: vexxhost/atmosphere
           ref: stable/2025.2
           path: vexxhost/atmosphere
 
-      - uses: vexxhost/docker-atmosphere/.github/actions/build-image@c2a2333f668bfbf131bd2a7aa8c387be80f0ea85 # main
+      - uses: vexxhost/docker-atmosphere/.github/actions/build-image@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           image-name: neutron
           build-contexts: |
