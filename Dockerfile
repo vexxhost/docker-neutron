@@ -6,7 +6,13 @@ WORKDIR /src
 COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
+FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:2d6407cda9f116921d24e44137f1d23757e1ed9fb50a2dd625badb66eedd2eb9 AS ovs-dev
+
 FROM ghcr.io/vexxhost/openstack-venv-builder:2023.1@sha256:a6e3574d007b3be2702fd9a378e2f89c2c0cf67a710d839023f6d75e2e62ca0b AS build
+# Build the constrained ovs wheel with its optional native JSON parser.
+RUN --mount=type=bind,from=ovs-dev,target=/ovs-dev \
+    CPPFLAGS=-I/ovs-dev/usr/include LDFLAGS=-L/ovs-dev/usr/lib \
+    uv pip install --no-cache --no-binary ovs --constraint /upper-constraints.txt ovs
 ARG NEUTRON_VERSION=22.2.1+a8e.49.5
 RUN \
   --mount=type=bind,from=neutron-vpnaas,source=/,target=/src/neutron-vpnaas,readwrite \
@@ -31,14 +37,17 @@ RUN \
 RUN <<EOF bash -xe
 apt-get update -qq
 apt-get install -qq -y --no-install-recommends \
-    conntrack dnsmasq dnsmasq-utils ebtables ethtool haproxy iproute2 ipset iptables iputils-arping jq keepalived lshw openvswitch-switch python3-openvswitch python3-unbound strongswan uuid-runtime
+    conntrack dnsmasq dnsmasq-utils ebtables ethtool haproxy iproute2 ipset iptables iputils-arping jq keepalived lshw openvswitch-switch python3-unbound strongswan uuid-runtime
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 EOF
 COPY --from=ovsinit /usr/local/cargo/bin/ovsinit /usr/local/bin/ovsinit
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
-RUN <<EOF bash -xe
-# The venv's pinned ovs package shadows Ubuntu's compiled JSON parser.
-ln -s /usr/lib/python3/dist-packages/ovs/_json*.so /var/lib/openstack/lib/python*/site-packages/ovs/
-/var/lib/openstack/bin/python -c 'import ovs.json, unbound; assert ovs.json.PARSER == ovs.json.PARSER_C'
+RUN <<EOF /var/lib/openstack/bin/python
+import sys
+import ovs.json
+import unbound
+
+assert ovs.json.PARSER == ovs.json.PARSER_C
+assert ovs._json.__file__.startswith(sys.prefix + "/")
 EOF
