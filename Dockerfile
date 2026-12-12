@@ -40,9 +40,14 @@ RUN \
 RUN <<EOF bash -xe
 apt-get update -qq
 apt-get install -qq -y --no-install-recommends \
-    conntrack dnsmasq dnsmasq-utils ebtables ethtool haproxy iproute2 ipset iptables iputils-arping jq keepalived lshw openvswitch-switch strongswan uuid-runtime
+    conntrack dnsmasq dnsmasq-utils ebtables ethtool haproxy iproute2 ipset iptables iputils-arping jq keepalived lshw openvswitch-switch python3-openvswitch python3-unbound strongswan uuid-runtime
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 EOF
 COPY --from=ovsinit /usr/local/cargo/bin/ovsinit /usr/local/bin/ovsinit
 COPY --from=build --link /var/lib/openstack /var/lib/openstack
+RUN <<EOF bash -xe
+# The venv's pinned ovs package shadows Ubuntu's compiled JSON parser.
+ln -s /usr/lib/python3/dist-packages/ovs/_json*.so /var/lib/openstack/lib/python*/site-packages/ovs/
+/var/lib/openstack/bin/python -c 'import ovs.json, unbound; assert ovs.json.PARSER == ovs.json.PARSER_C'
+EOF
