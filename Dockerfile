@@ -24,7 +24,7 @@ uv pip install \
         pyroute2
 EOF
 
-FROM ghcr.io/vexxhost/python-base:zed@sha256:3ab1ecf8a5f88245e1941f529685105dd3b812c0cd58d164620bf0ea0aac0601
+FROM ghcr.io/vexxhost/python-base:zed@sha256:0f919af53eb346cde29cce8687cfd10d2651635433f2d2c53e0fc9093278e87a
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
