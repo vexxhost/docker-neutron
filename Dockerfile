@@ -8,7 +8,7 @@ RUN cargo install --path .
 
 FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:2d6407cda9f116921d24e44137f1d23757e1ed9fb50a2dd625badb66eedd2eb9 AS ovs-dev
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2024.2@sha256:a4240738fd134edb8b6338c05039f338b7dd07eb80ec619da54d9bc03dd6d2d3 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2024.2@sha256:f4728e9315921c91957f3d09995bf267d47f06a18bfbdb9f914cc7e94a031993 AS build
 # Build the constrained ovs wheel with its optional native JSON parser.
 RUN --mount=type=bind,from=ovs-dev,target=/ovs-dev \
     CPPFLAGS=-I/ovs-dev/usr/include LDFLAGS=-L/ovs-dev/usr/lib \
@@ -33,7 +33,7 @@ uv pip install \
         pymemcache
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2024.2@sha256:ccb1b38e495d1a2502e5690695764cf2898dd6cbae01205e95a1e24f6b9b12c5
+FROM ghcr.io/vexxhost/python-base:2024.2@sha256:86dbe3c1a7b213e448488cb2c32191608fab6386858f0bbdbe84afb1d884e03b
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
