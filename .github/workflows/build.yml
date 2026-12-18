@@ -20,7 +20,7 @@ jobs:
       - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
           repository: openstack/neutron
-          ref: 5da2e33f6f9f87b3ab01e86303e07692d9c6508c # stable/2025.2
+          ref: 173124925e05b37f869a00852f9530d0e5a056ca # stable/2025.2
 
       - uses: vexxhost/docker-atmosphere/.github/actions/checkout@476594ce80570ebdcfc741e272d94543ff8422fa # main
         with:
