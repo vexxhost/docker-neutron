@@ -1,0 +1,70 @@
+From ca4b33f517cfe902ef6c3893f9d2e93363d015f5 Mon Sep 17 00:00:00 2001
+From: Mohammed Naser <mnaser@vexxhost.com>
+Date: Thu, 29 Jan 2026 17:00:54 +0100
+Subject: [PATCH] UPSTREAM: <carry>: Optimize ``get_subnet[s]_dhcp_options``
+ methods
+
+This patch makes use of the ``db_find_rows`` to find specific rows in
+an OVN table, instead of iterating over the whole ``DHCP_Options``
+table.
+
+Signed-off-by: Rodolfo Alonso Hernandez <ralonsoh@redhat.com>
+Change-Id: I7983976f1cdda4c3ffa6be45388f9d02b54de092
+(cherry picked from commit f6e0b6e47b76ff6a02d86ac47fd34d6286209007)
+Signed-off-by: Mohammed Naser <mnaser@vexxhost.com>
+---
+ .../ovn/mech_driver/ovsdb/impl_idl_ovn.py     | 34 ++++++++++---------
+ 1 file changed, 18 insertions(+), 16 deletions(-)
+
+diff --git a/neutron/plugins/ml2/drivers/ovn/mech_driver/ovsdb/impl_idl_ovn.py b/neutron/plugins/ml2/drivers/ovn/mech_driver/ovsdb/impl_idl_ovn.py
+index 519dcf794..aad7269f5 100644
+--- a/neutron/plugins/ml2/drivers/ovn/mech_driver/ovsdb/impl_idl_ovn.py
++++ b/neutron/plugins/ml2/drivers/ovn/mech_driver/ovsdb/impl_idl_ovn.py
+@@ -676,26 +676,28 @@ class OvsdbNbOvnIdl(nb_impl_idl.OvnNbApiIdlImpl, Backend):
+     def get_subnet_dhcp_options(self, subnet_id, with_ports=False):
+         subnet = {}
+         ports = []
+-        for row in self._tables['DHCP_Options'].rows.values():
+-            external_ids = getattr(row, 'external_ids', {})
+-            if subnet_id == external_ids.get('subnet_id'):
+-                port_id = external_ids.get('port_id')
+-                if with_ports and port_id:
+-                    ports.append(self._format_dhcp_row(row))
+-                elif not port_id:
+-                    subnet = self._format_dhcp_row(row)
+-                    if not with_ports:
+-                        break
++        for row in self.db_find_rows(
++                'DHCP_Options',
++                ('external_ids', '=', {'subnet_id': subnet_id})
++                ).execute(check_error=True):
++            port_id = row.external_ids.get('port_id')
++            if with_ports and port_id:
++                ports.append(self._format_dhcp_row(row))
++            elif not port_id:
++                subnet = self._format_dhcp_row(row)
++                if not with_ports:
++                    break
+         return {'subnet': subnet, 'ports': ports}
+ 
+     def get_subnets_dhcp_options(self, subnet_ids):
+         ret_opts = []
+-        for row in self._tables['DHCP_Options'].rows.values():
+-            external_ids = getattr(row, 'external_ids', {})
+-            if (external_ids.get('subnet_id') in subnet_ids and not
+-                    external_ids.get('port_id')):
+-                ret_opts.append(self._format_dhcp_row(row))
+-                if len(ret_opts) == len(subnet_ids):
++        for subnet_id in subnet_ids:
++            for row in self.db_find_rows(
++                    'DHCP_Options',
++                    ('external_ids', '=', {'subnet_id': subnet_id})
++                    ).execute(check_error=True):
++                if not row.external_ids.get('port_id'):
++                    ret_opts.append(self._format_dhcp_row(row))
+                     break
+         return ret_opts
+ 
+-- 
+2.43.0
+
