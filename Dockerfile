@@ -6,7 +6,7 @@ WORKDIR /src
 COPY --from=ovsinit-src / /src
 RUN cargo install --path .
 
-FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:c85e8c66ad0befadb7315711af25518c0aa10a1d5b1a7cf767d1d2f29ed3c799 AS ovs-dev
+FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:ee572a81956fc55ec91b4cce263d14d1caa27327b73eb276717f9d602763dfab AS ovs-dev
 
 FROM ghcr.io/vexxhost/openstack-venv-builder:2023.2@sha256:b3e9d7add8ec8147869ca2ba94a6787b7802bbee5841979fbf009dce622ffbea AS build
 # Build the constrained ovs wheel with its optional native JSON parser.
@@ -28,7 +28,7 @@ uv pip install \
         /src/neutron-ovn-network-logging-parser
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2023.2@sha256:132f0e523809639c72ecc5bc3a81ab7bdd149c84cb57e86c46d8dce6797e25eb
+FROM ghcr.io/vexxhost/python-base:2023.2@sha256:ea801f5fb7b7202df2d7521b11a8c40be6f98c982e3cf171568f46e969a15aac
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
