@@ -28,7 +28,7 @@ uv pip install \
         /src/neutron-ovn-network-logging-parser
 EOF
 
-FROM ghcr.io/vexxhost/python-base:zed@sha256:31efb787243af2b90e551170170ff9a31aac736f6f0c01fcf6992b9a6a6fb7ea
+FROM ghcr.io/vexxhost/python-base:zed@sha256:c49165016e5cbb8fe3697301b10600909c133927acd483da79f9da2bcb30a203
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
