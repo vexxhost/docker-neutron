@@ -8,7 +8,7 @@ RUN cargo install --path .
 
 FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:0eec19d1628d2f54592f74f04362a8ec7697e470aa6c7d56e11a971dcb24f267 AS ovs-dev
 
-FROM ghcr.io/vexxhost/openstack-venv-builder:2023.1@sha256:c51a1a62ef7ec8ecf0e884c0cd0dfb110944cee7cc2dda01a4d0fbb105866248 AS build
+FROM ghcr.io/vexxhost/openstack-venv-builder:2023.1@sha256:52c43c34afc96c0586f04e9472cdb7091529ff5642fa0e5f144dfb8ff96dcc6d AS build
 # Build the constrained ovs wheel with its optional native JSON parser.
 RUN --mount=type=bind,from=ovs-dev,target=/ovs-dev \
     CPPFLAGS=-I/ovs-dev/usr/include LDFLAGS=-L/ovs-dev/usr/lib \
