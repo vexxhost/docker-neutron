@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: © 2025 VEXXHOST, Inc.
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:ee572a81956fc55ec91b4cce263d14d1caa27327b73eb276717f9d602763dfab AS ovs-dev
+FROM ghcr.io/vexxhost/openvswitch-dev:branch-3.3@sha256:0eec19d1628d2f54592f74f04362a8ec7697e470aa6c7d56e11a971dcb24f267 AS ovs-dev
 
 FROM ghcr.io/vexxhost/openstack-venv-builder:yoga@sha256:785521255fc51d2374f6b9b105745eb545e052bc865f9dc058adc180df03b74e AS build
 # Build the constrained ovs wheel with its optional native JSON parser.
