@@ -37,7 +37,7 @@ uv pip install \
         pymemcache
 EOF
 
-FROM ghcr.io/vexxhost/python-base:2025.2@sha256:d7db42ecaf72af941d336e78ca09c3bb477b5d1ab46c5acfba8923569460119e
+FROM ghcr.io/vexxhost/python-base:2025.2@sha256:92cbeb54af21c7cfab9054201eacc800a7b9f4884cb01832d52e3f697576edf4
 RUN \
     groupadd -g 42424 neutron && \
     useradd -u 42424 -g 42424 -M -d /var/lib/neutron -s /usr/sbin/nologin -c "Neutron User" neutron && \
